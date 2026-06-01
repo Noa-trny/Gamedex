@@ -32,17 +32,19 @@ export const FavoritesProvider = ({ children }: FavoritesProviderProps) => {
     [favorites],
   );
 
-  const toggleFavorite = useCallback((game: FavoriteGame) => {
-    setFavorites((current) => {
-      const alreadyFavorite = current.some((g) => g.id === game.id);
+  const toggleFavorite = useCallback(
+    (game: FavoriteGame) => {
+      const alreadyFavorite = favorites.some((g) => g.id === game.id);
       if (alreadyFavorite) {
+        setFavorites((current) => current.filter((g) => g.id !== game.id));
         toast.info(`"${game.name}" retiré des favoris`);
-        return current.filter((g) => g.id !== game.id);
+      } else {
+        setFavorites((current) => [game, ...current]);
+        toast.success(`"${game.name}" ajouté aux favoris`);
       }
-      toast.success(`"${game.name}" ajouté aux favoris`);
-      return [game, ...current];
-    });
-  }, []);
+    },
+    [favorites],
+  );
 
   const removeFavorite = useCallback((id: number) => {
     setFavorites((current) => current.filter((g) => g.id !== id));
