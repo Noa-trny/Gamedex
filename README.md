@@ -1,8 +1,8 @@
-# RAWG Explorer - 2WEBD
+# Gamedex - 2WEBD
 
-Application React + TypeScript permettant d'explorer la base de données
-[RAWG](https://rawg.io) : recherche, filtres par plateformes et stores, tri,
-fiches détaillées, succès, favoris persistants.
+Gamedex est une application React + TypeScript permettant d'explorer la base
+de données [RAWG](https://rawg.io) : recherche, filtres par plateformes et
+stores, tri, fiches détaillées, succès, favoris persistants.
 
 ## Fonctionnalités
 

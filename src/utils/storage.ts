@@ -27,5 +27,5 @@ export const storage = {
 } as const;
 
 export const STORAGE_KEYS = {
-  favorites: 'rawg-explorer:favorites',
+  favorites: 'gamedex:favorites',
 } as const;

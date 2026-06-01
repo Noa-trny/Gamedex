@@ -13,7 +13,7 @@ export const Navbar = () => {
     <header className={styles.navbar}>
       <div className={styles.inner}>
         <NavLink to={paths.home} className={styles.brand}>
-          RAWG Explorer
+          Gamedex
         </NavLink>
 
         <nav aria-label="Navigation principale">
