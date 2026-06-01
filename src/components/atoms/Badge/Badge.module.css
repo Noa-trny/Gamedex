@@ -1,0 +1,22 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid currentColor;
+}
+
+.neutral {
+  color: var(--color-text-muted);
+}
+.good {
+  color: var(--color-success);
+}
+.medium {
+  color: var(--color-warning);
+}
+.bad {
+  color: var(--color-danger);
+}
