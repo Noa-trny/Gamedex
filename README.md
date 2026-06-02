@@ -21,7 +21,7 @@ stores, tri, fiches détaillées, succès, favoris persistants.
 
 ### 1. Prérequis
 
-- [Node.js](https://nodejs.org) `^20.19` ou `>= 22.12` (requis par Vite 8)
+- [Node.js](https://nodejs.org) `^20.19`, `^22.13` ou `>= 24` (requis par la chaîne Vite 8 / ESLint 10)
 - Une clé API RAWG gratuite : <https://rawg.io/apidocs>
 
 ### 2. Installation
