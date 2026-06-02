@@ -7,15 +7,19 @@
 .intro {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
+  padding: var(--space-6) 0 var(--space-2);
 }
 
 .title {
   font-size: var(--font-size-2xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--color-text);
 }
 
 .subtitle {
   max-width: 60ch;
   color: var(--color-text-muted);
+  line-height: 1.6;
 }

@@ -67,65 +67,69 @@ export const GameBrowser = ({
 
   return (
     <div className={styles.browser}>
-      <FilterBar
-        options={options}
-        state={filters.state}
-        isActive={filters.isActive}
-        onSearchChange={filters.setSearch}
-        onTogglePlatform={filters.togglePlatform}
-        onToggleStore={filters.toggleStore}
-        onOrderingChange={filters.setOrdering}
-        onReset={filters.reset}
-        showSearch={showSearch}
-      />
-
-      {!isLoading && !isError && (
-        <p className={styles.count} aria-live="polite">
-          {totalCount.toLocaleString('fr-FR')} jeu(x) trouvé(s)
-        </p>
-      )}
-
-      {isLoading ? (
-        <ul className={styles.skeletonGrid} aria-hidden="true">
-          {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
-            <li key={index}>
-              <GameCardSkeleton />
-            </li>
-          ))}
-        </ul>
-      ) : isError ? (
-        <StateMessage
-          title="Impossible de charger les jeux"
-          description="Une erreur est survenue lors de la communication avec RAWG."
-          action={<Button onClick={retry}>Réessayer</Button>}
+      <aside className={styles.sidebar}>
+        <FilterBar
+          options={options}
+          state={filters.state}
+          isActive={filters.isActive}
+          onSearchChange={filters.setSearch}
+          onTogglePlatform={filters.togglePlatform}
+          onToggleStore={filters.toggleStore}
+          onOrderingChange={filters.setOrdering}
+          onReset={filters.reset}
+          showSearch={showSearch}
         />
-      ) : games.length === 0 ? (
-        <StateMessage
-          title="Aucun jeu trouvé"
-          description="Essayez d'élargir ou de réinitialiser vos filtres."
-        />
-      ) : (
-        <>
-          <GameGrid games={games} />
+      </aside>
 
-          {isLoadingMore && (
-            <div className={styles.loadingMore}>
-              <Spinner label="Chargement de plus de jeux…" />
-            </div>
-          )}
+      <div className={styles.content}>
+        {!isLoading && !isError && (
+          <p className={styles.count} aria-live="polite">
+            {totalCount.toLocaleString('fr-FR')} jeu(x) trouvé(s)
+          </p>
+        )}
 
-          {/* sentinelle observée pour le scroll infini */}
-          <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
+        {isLoading ? (
+          <ul className={styles.skeletonGrid} aria-hidden="true">
+            {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
+              <li key={index}>
+                <GameCardSkeleton />
+              </li>
+            ))}
+          </ul>
+        ) : isError ? (
+          <StateMessage
+            title="Impossible de charger les jeux"
+            description="Une erreur est survenue lors de la communication avec RAWG."
+            action={<Button onClick={retry}>Réessayer</Button>}
+          />
+        ) : games.length === 0 ? (
+          <StateMessage
+            title="Aucun jeu trouvé"
+            description="Essayez d'élargir ou de réinitialiser vos filtres."
+          />
+        ) : (
+          <>
+            <GameGrid games={games} />
 
-          {hasMore && !isLoadingMore && (
-            <div className={styles.loadMoreFallback}>
-              <Button variant="secondary" onClick={loadMore}>
-                Charger plus de jeux
-              </Button>
-            </div>
-          )}
-        </>
-      )}
+            {isLoadingMore && (
+              <div className={styles.loadingMore}>
+                <Spinner label="Chargement de plus de jeux…" />
+              </div>
+            )}
+
+            {/* sentinelle observée pour le scroll infini */}
+            <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
+
+            {hasMore && !isLoadingMore && (
+              <div className={styles.loadMoreFallback}>
+                <Button variant="secondary" onClick={loadMore}>
+                  Charger plus de jeux
+                </Button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 };

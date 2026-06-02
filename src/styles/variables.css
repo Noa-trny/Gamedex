@@ -1,24 +1,24 @@
-/* variables globales : couleurs, espacements, rayons... (thème clair) */
+/* variables globales : couleurs, espacements, rayons... (thème éditorial noir/blanc/orange) */
 :root {
   /* surfaces */
-  --color-bg: #f5f6f8;
+  --color-bg: #fafafa;
   --color-surface: #ffffff;
-  --color-surface-raised: #f0f2f5;
-  --color-surface-hover: #e8eaed;
-  --color-border: #d6d9de;
+  --color-surface-raised: #f5f5f5;
+  --color-surface-hover: #ebebeb;
+  --color-border: #1c1c1e;
 
   /* texte */
-  --color-text: #1f2328;
-  --color-text-muted: #57606a;
-  --color-text-subtle: #8a929c;
+  --color-text: #1c1c1e;
+  --color-text-muted: #48484a;
+  --color-text-subtle: #8e8e93;
 
   /* accent + etats */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-accent: #2563eb;
-  --color-danger: #c0392b;
-  --color-warning: #9a6700;
-  --color-success: #1a7f37;
+  --color-primary: #f97316;
+  --color-primary-hover: #ea6c0a;
+  --color-accent: #f97316;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+  --color-success: #16a34a;
 
   /* espacements */
   --space-1: 0.25rem;
@@ -29,15 +29,14 @@
   --space-6: 2rem;
   --space-8: 3rem;
 
-  /* rayons */
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
+  /* rayons — zéro pour les conteneurs, pill conservé pour petits éléments inline */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
   --radius-pill: 999px;
 
   /* typo */
-  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial,
-    sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
@@ -45,7 +44,11 @@
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
 
-  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  /* ombres offset "hard shadow" style éditorial */
+  --shadow-card: 3px 3px 0 var(--color-border);
+  --shadow-card-hover: 5px 5px 0 var(--color-primary);
+  --shadow-focus: 0 0 0 2px var(--color-primary);
+
   --transition-fast: 100ms ease;
   --transition-base: 150ms ease;
 

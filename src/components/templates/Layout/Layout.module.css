@@ -15,17 +15,22 @@
 }
 
 .footer {
+  background-color: var(--color-surface);
   border-top: 1px solid var(--color-border);
   padding: var(--space-5) 0;
   color: var(--color-text-subtle);
   font-size: var(--font-size-sm);
+  text-align: center;
 }
 
 .footerLink {
   color: var(--color-text-muted);
   text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+  transition: color var(--transition-base);
 }
 
 .footerLink:hover {
-  color: var(--color-primary-hover);
+  color: var(--color-primary);
 }

@@ -21,12 +21,11 @@ export const GameHero = ({ game }: GameHeroProps) => {
         <img src={game.background_image} alt="" className={styles.cover} />
       )}
 
-      <div className={styles.content}>
-        <div className={styles.titleRow}>
-          <h1 className={styles.title}>{game.name}</h1>
-          <FavoriteButton game={game} />
-        </div>
+      <div className={styles.overlay} aria-hidden="true" />
 
+      <FavoriteButton game={game} className={styles.favoriteBtn} />
+
+      <div className={styles.content}>
         <div className={styles.meta}>
           {game.metacritic != null && (
             <Badge tone={metacriticTone(game.metacritic)} title="Score Metacritic">
@@ -34,12 +33,14 @@ export const GameHero = ({ game }: GameHeroProps) => {
             </Badge>
           )}
           <span className={styles.metaItem}>
-            Note : {game.rating.toFixed(1)} / 5
+            ★ {game.rating.toFixed(1)} / 5
           </span>
           <span className={styles.metaItem}>
-            Sortie : {formatReleaseDate(game.released)}
+            {formatReleaseDate(game.released)}
           </span>
         </div>
+
+        <h1 className={styles.title}>{game.name}</h1>
 
         {platforms.length > 0 && (
           <ul className={styles.platforms} aria-label="Plateformes disponibles">
