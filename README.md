@@ -4,6 +4,9 @@ Gamedex est une application React + TypeScript permettant d'explorer la base
 de données [RAWG](https://rawg.io) : recherche, filtres par plateformes et
 stores, tri, fiches détaillées, succès, favoris persistants.
 
+> Projet réalisé dans le cadre du module **2WEBD** par
+> **Antoine Delebecque** et **Noa Tournoy**.
+
 ## Fonctionnalités
 
 | Route                 | Description                                                        |
@@ -18,7 +21,7 @@ stores, tri, fiches détaillées, succès, favoris persistants.
 
 ### 1. Prérequis
 
-- [Node.js](https://nodejs.org) >= 20.19
+- [Node.js](https://nodejs.org) `^20.19` ou `>= 22.12` (requis par Vite 8)
 - Une clé API RAWG gratuite : <https://rawg.io/apidocs>
 
 ### 2. Installation
@@ -95,6 +98,7 @@ src/
 ├── routes/         Définition centralisée des chemins
 ├── types/          Modèles TypeScript de l'API RAWG
 ├── utils/          storage (localStorage), formatage
+├── styles/         Reset, variables (design tokens) et styles globaux
 ├── components/
 │   ├── atoms/      Button, Spinner, Tag, Badge, ProgressBar, IconButton, Skeleton
 │   ├── molecules/  GameCard, SearchBar, SelectField, ChipToggleGroup, FavoriteButton...
@@ -128,9 +132,11 @@ React 19, TypeScript, Vite, React Router, Axios, React-Toastify, CSS Modules, Cy
 
 ### Qualité de code & architecture
 
-- **TypeScript strict** (`strict`, `noUncheckedIndexedAccess`,
-  `noUnusedLocals/Parameters`) : typage de bout en bout, modèles d'API dédiés.
-- **ESLint** configuré avec `--max-warnings 0` : base de code sans warning.
+- **TypeScript rigoureux** (`noUnusedLocals`, `noUnusedParameters`,
+  `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`) : typage de bout en
+  bout avec des modèles d'API dédiés.
+- **ESLint** (typescript-eslint + react-hooks) : variables inutilisées en
+  erreur, base de code sans warning.
 - **Alias d'import `@/`** : imports lisibles et indépendants de la profondeur.
 - **Atomic design rigoureux** : atoms → molecules → organisms → templates →
   pages, avec des barrels (`index.ts`) par couche.
@@ -146,7 +152,7 @@ React 19, TypeScript, Vite, React Router, Axios, React-Toastify, CSS Modules, Cy
 - **Recherche debouncée** (450 ms) pour limiter les appels réseau.
 - **Skeletons** de chargement plutôt qu'un simple spinner.
 - **États vides / erreurs** soignés et cohérents (composant `StateMessage`).
-- **Thème sombre** cohérent piloté par des design tokens CSS.
+- **Thème cohérent** piloté par des design tokens CSS (variables centralisées).
 
 ### Accessibilité (au-delà du minimum)
 
