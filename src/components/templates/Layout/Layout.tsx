@@ -28,8 +28,9 @@ export const Layout = () => (
           >
             RAWG
           </a>
-          . Projet 2WEBD.
+          .
         </p>
+        <p>Fait avec ❤️ par Antoine Delebecque et Noa Tournoy</p>
       </div>
     </footer>
   </>
